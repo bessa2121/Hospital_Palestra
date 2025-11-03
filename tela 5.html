@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 5 – Estrutura do Projeto</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0d1117;
+      color: #f0f6fc;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .slide {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .slide-container {
+      width: 1280px;
+      min-height: 720px;
+      margin: auto;
+      position: relative;
+      overflow: hidden;
+      background-color: #0d1117;
+    }
+    .bg-pattern {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      z-index: 1;
+    }
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      padding: 3rem 4rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+    }
+    .title-underline {
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 160px;
+      height: 6px;
+      background-color: #58a6ff;
+    }
+    .structure-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .structure-item {
+      display: flex;
+      align-items: flex-start;
+      font-size: 1.4rem;
+      line-height: 1.6;
+    }
+    .structure-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 50px;
+      height: 50px;
+      margin-right: 1.5rem;
+      border-radius: 50%;
+      font-size: 1.3rem;
+    }
+    .icon-bg-blue { background-color: rgba(56, 139, 253, 0.15); color: #58a6ff; }
+    .icon-bg-green { background-color: rgba(63, 185, 80, 0.15); color: #3fb950; }
+    .icon-bg-purple { background-color: rgba(188, 140, 255, 0.15); color: #bc8cff; }
+    .icon-bg-orange { background-color: rgba(210, 153, 34, 0.15); color: #d29922; }
+    .icon-bg-red { background-color: rgba(248, 81, 73, 0.15); color: #f85149; }
+    .highlight-blue { color: #58a6ff; font-weight: 600; }
+    .highlight-green { color: #3fb950; font-weight: 600; }
+    .highlight-purple { color: #bc8cff; font-weight: 600; }
+    .highlight-orange { color: #d29922; font-weight: 600; }
+    .highlight-red { color: #f85149; font-weight: 600; }
+    .footer {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 4rem;
+      font-size: 0.9rem;
+      color: #6e7681;
+    }
+    .navigation {
+      margin-top: 2rem;
+    }
+    .navigation button {
+      background-color: #21262d;
+      color: #f0f6fc;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      margin-right: 1rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .navigation button:hover {
+      background-color: #30363d;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide" id="slide5">
+    <div class="slide-container flex">
+      <div class="bg-pattern">
+        <svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <pattern height="50" id="pattern-circles" patterncontentunits="userSpaceOnUse" patternunits="userSpaceOnUse" width="50" x="0" y="0">
+            <circle cx="25" cy="25" fill="none" r="8" stroke="#f0f6fc" stroke-width="0.5"></circle>
+          </pattern>
+          <rect fill="url(#pattern-circles)" height="100%" width="100%" x="0" y="0"></rect>
+        </svg>
+      </div>
+      <div class="content-wrapper flex-1">
+        <h1 class="title">
+          Estrutura do Projeto
+          <div class="title-underline"></div>
+        </h1>
+        <div class="structure-list">
+          <div class="structure-item">
+            <div class="structure-icon icon-bg-blue"><i class="fas fa-folder"></i></div>
+            <p><span class="highlight-blue">src/main/java</span> – Pacotes principais (controllers, services, repositories)</p>
+          </div>
+          <div class="structure-item">
+            <div class="structure-icon icon-bg-green"><i class="fas fa-cogs"></i></div>
+            <p><span class="highlight-green">Controllers</span> – Endpoints REST (@RestController)</p>
+          </div>
+          <div class="structure-item">
+            <div class="structure-icon icon-bg-purple"><i class="fas fa-brain"></i></div>
+            <p><span class="highlight-purple">Services</span> – Lógica de negócio (@Service)</p>
+          </div>
+          <div class="structure-item">
+            <div class="structure-icon icon-bg-orange"><i class="fas fa-database"></i></div>
+            <p><span class="highlight-orange">Repositories</span> – Acesso a dados (@Repository)</p>
+          </div>
+          <div class="structure-item">
+            <div class="structure-icon icon-bg-red"><i class="fas fa-file-code"></i></div>
+            <p><span class="highlight-red">Entities/Models</span> – Classes JPA (@Entity)</p>
+          </div>
+        </div>
+        <div class="navigation">
+          <button onclick="window.location.href='tela 4.html'">Anterior</button>
+          <button onclick="window.location.href='tela 6.html'">Próximo</button>
+        </div>
+        <div class="footer">
+          <p>Projeto Hospital TAVARES MURILO</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 6 – Conceitos Java Aplicados</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0d1117;
+      color: #f0f6fc;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .slide {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .slide-container {
+      width: 1280px;
+      min-height: 720px;
+      margin: auto;
+      position: relative;
+      overflow: auto; /* Alterado para permitir rolagem se necessário */
+      background-color: #0d1117;
+    }
+    .bg-pattern {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      z-index: 1;
+    }
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      padding: 3rem 4rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%; /* Alterado para min-height para permitir expansão */
+    }
+    .title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    .title-underline {
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 160px;
+      height: 6px;
+      background-color: #58a6ff;
+    }
+    .content-container {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      flex-grow: 1; /* Permite que o conteúdo se expanda */
+    }
+    .main-concepts, .additional-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .concept-card {
+      flex: 1;
+      min-width: 45%;
+      background-color: #161b22;
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .concept-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .concept-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+    }
+    .concept-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .concept-desc {
+      font-size: 1rem;
+      color: #c9d1d9;
+      line-height: 1.5;
+    }
+    .code-example {
+      background-color: #0d1117;
+      border-left: 3px solid;
+      padding: 0.5rem 1rem;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.9rem;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #c9d1d9;
+    }
+    .icon-bg-blue { background-color: rgba(56, 139, 253, 0.15); color: #58a6ff; }
+    .icon-bg-green { background-color: rgba(63, 185, 80, 0.15); color: #3fb950; }
+    .icon-bg-purple { background-color: rgba(188, 140, 255, 0.15); color: #bc8cff; }
+    .icon-bg-orange { background-color: rgba(210, 153, 34, 0.15); color: #d29922; }
+    .blue-border { border-color: #58a6ff; }
+    .green-border { border-color: #3fb950; }
+    .purple-border { border-color: #bc8cff; }
+    .orange-border { border-color: #d29922; }
+    .highlight-blue { color: #58a6ff; font-weight: 600; }
+    .highlight-purple { color: #bc8cff; font-weight: 600; }
+    .highlight-green { color: #3fb950; font-weight: 600; }
+    .highlight-orange { color: #d29922; font-weight: 600; }
+    .footer {
+      margin-top: 2rem; /* Alterado para margem relativa ao invés de posição absoluta */
+      font-size: 0.9rem;
+      color: #6e7681;
+      text-align: right;
+    }
+    .navigation {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between; /* Espaça os botões */
+    }
+    .navigation button {
+      background-color: #21262d;
+      color: #f0f6fc;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .navigation button:hover {
+      background-color: #30363d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slide" id="slide6">
+    <div class="slide-container flex">
+      <div class="bg-pattern">
+        <svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <pattern height="50" id="pattern-circles" patterncontentunits="userSpaceOnUse" patternunits="userSpaceOnUse" width="50" x="0" y="0">
+            <circle cx="25" cy="25" fill="none" r="8" stroke="#f0f6fc" stroke-width="0.5"></circle>
+          </pattern>
+          <rect fill="url(#pattern-circles)" height="100%" width="100%" x="0" y="0"></rect>
+        </svg>
+      </div>
+      <div class="content-wrapper flex-1">
+        <h1 class="title">
+          Conceitos Java Aplicados (POO)
+          <div class="title-underline"></div>
+        </h1>
+        <div class="content-container">
+          <div class="main-concepts">
+            <div class="concept-card">
+              <div class="concept-header">
+                <div class="concept-icon icon-bg-blue"><i class="fas fa-lock"></i></div>
+                <h3 class="concept-title highlight-blue">Encapsulamento</h3>
+              </div>
+              <p class="concept-desc">Atributos privados com getters/setters controlando acesso</p>
+              <div class="code-example blue-border">
+                <p>private String nome;<br>public String getNome() { return nome; }</p>
+              </div>
+            </div>
+            <div class="concept-card">
+              <div class="concept-header">
+                <div class="concept-icon icon-bg-green"><i class="fas fa-sitemap"></i></div>
+                <h3 class="concept-title highlight-green">Herança</h3>
+              </div>
+              <p class="concept-desc">Reuso e extensão de características entre classes</p>
+              <div class="code-example green-border">
+                <p>class Pessoa { ... }<br>class Paciente extends Pessoa { ... }</p>
+              </div>
+            </div>
+            <div class="concept-card">
+              <div class="concept-header">
+                <div class="concept-icon icon-bg-purple"><i class="fas fa-random"></i></div>
+                <h3 class="concept-title highlight-purple">Polimorfismo</h3>
+              </div>
+              <p class="concept-desc">Métodos com mesmo nome, comportamentos diferentes</p>
+              <div class="code-example purple-border">
+                <p>void salvar(Paciente p) { ... }<br>void salvar(Medico m) { ... }</p>
+              </div>
+            </div>
+            <div class="concept-card">
+              <div class="concept-header">
+                <div class="concept-icon icon-bg-orange"><i class="fas fa-cubes"></i></div>
+                <h3 class="concept-title highlight-orange">Abstração</h3>
+              </div>
+              <p class="concept-desc">Interfaces e injeção de dependências</p>
+              <div class="code-example orange-border">
+                <p>interface PacienteRepository<br>extends JpaRepository&lt;Paciente, Long&gt; { }</p>
+              </div>
+            </div>
+          </div>
+          <div>
+        <div class="navigation">
+          <button onclick="window.location.href='tela 5.html'">Anterior</button>
+          <button onclick="window.location.href='tela 7.html'">Próximo</button>
+        </div>
+        <div class="footer">
+          <p>Projeto Hospital TAVARES MURILO</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'ArrowLeft') {
+        window.location.href = 'tela 5.html';
+      } else if (event.key === 'ArrowRight') {
+        window.location.href = 'tela 7.html';
+      }
+    });
+  </script>
+</body>
+</html>

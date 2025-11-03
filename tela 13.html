@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 13 – Conclusão</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0d1117;
+      color: #f0f6fc;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .slide {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .slide-container {
+      width: 1280px;
+      min-height: 720px;
+      margin: auto;
+      position: relative;
+      overflow: hidden;
+      background-color: #0d1117;
+    }
+    .bg-pattern {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      z-index: 1;
+    }
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      padding: 3rem 4rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: center;
+      text-align: center;
+    }
+    .title {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    .title-underline {
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 6px;
+      background-color: #58a6ff;
+    }
+    .conclusion-text {
+      font-size: 1.6rem;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .highlight-blue { color: #58a6ff; font-weight: 600; }
+    .highlight-green { color: #3fb950; font-weight: 600; }
+    .footer {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 4rem;
+      font-size: 0.9rem;
+      color: #6e7681;
+    }
+    .navigation {
+      margin-top: 2rem;
+    }
+    .navigation button {
+      background-color: #21262d;
+      color: #f0f6fc;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      margin-right: 1rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .navigation button:hover {
+      background-color: #30363d;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide" id="slide13">
+    <div class="slide-container flex">
+      <div class="bg-pattern">
+        <svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <pattern height="50" id="pattern-circles" patterncontentunits="userSpaceOnUse" patternunits="userSpaceOnUse" width="50" x="0" y="0">
+            <circle cx="25" cy="25" fill="none" r="8" stroke="#f0f6fc" stroke-width="0.5"></circle>
+          </pattern>
+          <rect fill="url(#pattern-circles)" height="100%" width="100%" x="0" y="0"></rect>
+        </svg>
+      </div>
+      <div class="content-wrapper flex-1">
+        <h1 class="title">
+          Conclusão
+          <div class="title-underline"></div>
+        </h1>
+        <p class="conclusion-text">
+          O projeto <span class="highlight-blue">Hospital TAVARES MURILO</span> demonstra o poder do <span class="highlight-green">Spring Boot</span> para criar aplicações robustas e escaláveis. Com foco em APIs REST, integração com banco de dados e boas práticas de desenvolvimento, este backend está pronto para evoluir e atender às necessidades de um sistema hospitalar moderno. Obrigado pela atenção!
+        </p>
+        <div class="navigation">
+          <button onclick="window.location.href='tela 12.html'">Anterior</button>
+        </div>
+        <div class="footer">
+          <p>Projeto Hospital TAVARES MURILO</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'ArrowLeft') {
+        window.location.href = 'tela 12.html';
+      }
+    });
+  </script>
+</body>
+</html>

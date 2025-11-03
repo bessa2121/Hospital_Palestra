@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apresentação Hospital TAVARES MURILO</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Roboto:wght@300;400;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0d1117;
+      color: #f0f6fc;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .slide-container {
+      width: 1280px;
+      min-height: 720px;
+      margin: auto;
+      position: relative;
+      overflow: hidden;
+      background-color: #0d1117;
+    }
+
+    .bg-pattern {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 400px;
+      height: 400px;
+      opacity: 0.05;
+      z-index: 1;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: center;
+    }
+
+    .title {
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .title1 {
+      color: #58a6ff;
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .title span:first-child {
+      color: #58a6ff;
+    }
+
+    .title span:last-child {
+      color: #bc8cff;
+    }
+
+    .subtitle {
+      font-size: 1.8rem;
+      color: #8b949e;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .subtitle span {
+      color: #3fb950;
+      font-weight: 400;
+    }
+
+    .repo-info {
+      margin-top: 2.5rem;
+      font-size: 1.1rem;
+      color: #8b949e;
+    }
+
+    .author-info {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      color: #c9d1d9;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 2rem;
+      left: 4rem;
+      font-size: 1rem;
+      color: #6e7681;
+    }
+
+    .icon-badge {
+      display: inline-flex;
+      background-color: rgba(56, 139, 253, 0.15);
+      color: #58a6ff;
+      padding: 0.5rem;
+      border-radius: 8px;
+      margin-right: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .navigation {
+      margin-top: 2rem;
+    }
+
+    .navigation button {
+      background-color: #21262d;
+      color: #f0f6fc;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      margin-right: 1rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .navigation button:hover {
+      background-color: #30363d;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="slide active" id="slide1">
+    <div class="slide-container flex">
+      <div class="bg-pattern">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 0h100v100H0z" fill="#f0f6fc"></path>
+          <path
+            d="M100 0H0v100h100V0zM9.4 30.6l10.35-5.97 10.35 5.97v11.94l-10.35 5.97-10.35-5.97V30.6zm69.3 58.3l-10.35 5.97-10.35-5.97V77.07l10.35-5.97 10.35 5.97v11.94zm0-43.75l-10.35 5.97-10.35-5.97V33.21l10.35-5.97 10.35 5.97v11.94zM50 75l-10.35 5.97-10.35-5.97V63.06l10.35-5.97 10.35 5.97V75zm0-43.75l-10.35 5.97-10.35-5.97V19.31l10.35-5.97 10.35 5.97v11.94zm40.7 21.87l-10.35 5.97-10.35-5.97V41.18l10.35-5.97 10.35 5.97v11.94z">
+          </path>
+        </svg>
+      </div>
+      <div class="content-wrapper flex-1">
+        <div class="mb-6">
+          <div class="flex items-center mb-6">
+            <div class="icon-badge mr-4">
+              <i class="fas fa-hospital"></i>
+            </div>
+            <p class="text-sm text-blue-300 font-semibold tracking-wide">PROJETO DE GESTÃO HOSPITALAR</p>
+          </div>
+          <h1 class="title1">
+            <span>Hospital</span>
+          </h1>
+          <h1 class="title"><span>Resenha Técnica</span></h1>
+          <p class="subtitle">
+            Backend em <span>Java + Spring Boot</span> para sistema completo de gestão hospitalar
+          </p>
+        </div>
+        <div class="repo-info">
+          <p><i class="fab fa-github mr-2"></i> github.com/bessa2121/Hospital_TAVARES_MURILO</p>
+        </div>
+        <div class="author-info">
+          <p>Apresentado por: Davi Tavares e Murilo Veronezze</p>
+          <p class="text-sm text-gray-400 mt-2">Desenvolvedores Java Backend</p>
+        </div>
+        <div class="footer">
+          <p>Novembro 2025 | Projeto Java</p>
+        </div>
+        <div class="navigation">
+          <button onclick="window.location.href='tela 2.html'">Próximo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight') {
+        window.location.href = 'tela 2.html';
+      }
+    });
+  </script>
+</body>
+
+</html>

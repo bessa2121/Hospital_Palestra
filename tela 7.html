@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide 7 – Conceitos Complementares</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0d1117;
+      color: #f0f6fc;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .slide {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .slide-container {
+      width: 1280px;
+      min-height: 720px;
+      margin: auto;
+      position: relative;
+      overflow: hidden;
+      background-color: #0d1117;
+    }
+    .bg-pattern {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      z-index: 1;
+    }
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      padding: 3rem 4rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+    }
+    .title-underline {
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 160px;
+      height: 6px;
+      background-color: #58a6ff;
+    }
+    .objectives-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .objective-item {
+      display: flex;
+      align-items: flex-start;
+      font-size: 1.4rem;
+      line-height: 1.6;
+    }
+    .objective-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 50px;
+      height: 50px;
+      margin-right: 1.5rem;
+      border-radius: 50%;
+      font-size: 1.3rem;
+    }
+    .icon-bg-blue { background-color: rgba(56, 139, 253, 0.15); color: #58a6ff; }
+    .icon-bg-green { background-color: rgba(63, 185, 80, 0.15); color: #3fb950; }
+    .icon-bg-purple { background-color: rgba(188, 140, 255, 0.15); color: #bc8cff; }
+    .highlight-blue { color: #58a6ff; font-weight: 600; }
+    .highlight-green { color: #3fb950; font-weight: 600; }
+    .highlight-purple { color: #bc8cff; font-weight: 600; }
+    .footer {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 4rem;
+      font-size: 0.9rem;
+      color: #6e7681;
+    }
+    .navigation {
+      margin-top: 2rem;
+    }
+    .navigation button {
+      background-color: #21262d;
+      color: #f0f6fc;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      margin-right: 1rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .navigation button:hover {
+      background-color: #30363d;
+    }
+    /* ==== NOVOS ESTILOS PARA OS CONCEITOS ==== */
+    .section-title {
+      font-size: 2rem;
+      margin-top: 2.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+      color: #f0f6fc;
+    }
+    .additional-concepts {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .concept-card {
+      background-color: #161b22;
+      border-radius: 10px;
+      padding: 1.5rem;
+      flex: 1;
+      min-width: 280px;
+      max-width: 380px;
+      border: 1px solid #30363d;
+    }
+    .concept-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .concept-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      margin-right: 1rem;
+    }
+    .concept-title {
+      font-size: 1.4rem;
+      margin: 0;
+    }
+    .concept-desc {
+      font-size: 1rem;
+      color: #c9d1d9;
+      margin-bottom: 1rem;
+    }
+    .code-example {
+      background-color: #0d1117;
+      border-radius: 6px;
+      padding: 1rem;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.95rem;
+      color: #f0f6fc;
+    }
+    .blue-border { border-left: 4px solid #58a6ff; }
+    .green-border { border-left: 4px solid #3fb950; }
+    .purple-border { border-left: 4px solid #bc8cff; }
+  </style>
+</head>
+<body>
+  <div class="slide" id="slide7">
+    <div class="slide-container flex">
+      <div class="bg-pattern">
+        <svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <pattern height="50" id="pattern-circles" patterncontentunits="userSpaceOnUse" patternunits="userSpaceOnUse" width="50" x="0" y="0">
+            <circle cx="25" cy="25" fill="none" r="8" stroke="#f0f6fc" stroke-width="0.5"></circle>
+          </pattern>
+          <rect fill="url(#pattern-circles)" height="100%" width="100%" x="0" y="0"></rect>
+        </svg>
+      </div>
+      <div class="content-wrapper flex-1">
+        <h1 class="title">
+          Conceitos Complementares
+          <div class="title-underline"></div>
+        </h1>
+
+        <div class="objectives-list">
+          <div class="objective-item">
+            <div class="objective-icon icon-bg-blue"><i class="fas fa-list"></i></div>
+            <p><span class="highlight-blue">Collections</span> – List, Optional, Sets e estruturas de dados</p>
+          </div>
+          <div class="objective-item">
+            <div class="objective-icon icon-bg-green"><i class="fas fa-stream"></i></div>
+            <p><span class="highlight-green">Streams e Lambdas</span> – Programação funcional e operações de fluxo</p>
+          </div>
+          <div class="objective-item">
+            <div class="objective-icon icon-bg-purple"><i class="fas fa-exclamation-triangle"></i></div>
+            <p><span class="highlight-purple">Tratamento de Exceções</span> – Custom exceptions e manejo de erros</p>
+          </div>
+        </div>
+
+        <!-- ===== BLOCO ADICIONADO ===== -->
+        <h2 class="section-title">Conceitos Complementares</h2>
+        <div class="additional-concepts">
+          <div class="concept-card">
+            <div class="concept-header">
+              <div class="concept-icon icon-bg-blue"><i class="fas fa-list"></i></div>
+              <h3 class="concept-title highlight-blue">Collections</h3>
+            </div>
+            <p class="concept-desc">List, Optional, Sets e estruturas de dados</p>
+            <div class="code-example blue-border">
+              <p>List&lt;Paciente&gt; pacientes;<br>Optional&lt;Medico&gt; medico;</p>
+            </div>
+          </div>
+
+          <div class="concept-card">
+            <div class="concept-header">
+              <div class="concept-icon icon-bg-green"><i class="fas fa-code"></i></div>
+              <h3 class="concept-title highlight-green">Streams e Lambdas</h3>
+            </div>
+            <p class="concept-desc">Programação funcional e operações de fluxo</p>
+            <div class="code-example green-border">
+              <p>pacientes.stream()<br>.filter(p -&gt; p.getAtivo())<br>.collect(Collectors.toList());</p>
+            </div>
+          </div>
+
+          <div class="concept-card">
+            <div class="concept-header">
+              <div class="concept-icon icon-bg-purple"><i class="fas fa-exclamation-triangle"></i></div>
+              <h3 class="concept-title highlight-purple">Tratamento de Exceções</h3>
+            </div>
+            <p class="concept-desc">Custom exceptions e manejo de erros</p>
+            <div class="code-example purple-border">
+              <p>try { ... }<br>catch (PacienteNotFoundException e) { ... }<br>throw new ServiceException();</p>
+            </div>
+          </div>
+        </div>
+        <!-- ===== FIM DO BLOCO ADICIONADO ===== -->
+
+        <div class="navigation">
+          <button onclick="window.location.href='tela 6.html'">Anterior</button>
+          <button onclick="window.location.href='tela 8.html'">Próximo</button>
+        </div>
+
+        <div class="footer">
+          <p>Projeto Hospital TAVARES MURILO</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
